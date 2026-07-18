@@ -1,0 +1,12 @@
+project: savantenvs/senpai
+target: senpai-model
+
+cmds:
+  # Preserves the fork's original senpai-model target (fuzz the --model .mdm loader). Output goes to
+  # /tmp because Mayhem mounts the image read-only; substrate/solvent are the shipped 16-water example.
+  - cmd: /mayhem/build/senpai --substrate /mayhem/examples/16-water/water.mds --solvent /mayhem/examples/16-water/void.mds --out /tmp/render.xyz --model @@  # mayhem-lint: ok-image-path (substrate/solvent are read-only inputs baked in the image)
+    env: {}
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/senpai-model/testsuite
